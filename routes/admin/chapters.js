@@ -3,7 +3,8 @@ const { Op, where } = require("sequelize")
 const { Chapter, Course } = require('../../models')
 const router = express.Router();
 const { chaptersFilterBody } = require('../../utils/filter-req');
-const { NotFoundError, success, failure } = require('../../utils/response');
+const { success, failure } = require('../../utils/responses');
+const { NotFoundError } = require('../../utils/errors');
 const getList = async (req) => {
     const { id } = req.params
     const chapter = await Chapter.findByPk(id, getCondition())

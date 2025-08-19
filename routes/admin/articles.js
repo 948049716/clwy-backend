@@ -3,7 +3,8 @@ const { Op } = require("sequelize")
 const { Article } = require('../../models')
 const router = express.Router();
 const { articleFilterBody } = require('../../utils/filter-req');
-const { NotFoundError, success, failure } = require('../../utils/response');
+const { success, failure } = require('../../utils/responses');
+const { NotFoundError } = require('../../utils/errors');
 const getArticle = async (req) => {
     const { id } = req.params
     const article = await Article.findByPk(id)

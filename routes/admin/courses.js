@@ -2,7 +2,8 @@ const express = require('express');
 const { Op } = require("sequelize")
 const router = express.Router();
 const { courseFilterBody } = require('../../utils/filter-req');
-const { NotFoundError, success, failure } = require('../../utils/response');
+const { success, failure } = require('../../utils/responses');
+const { NotFoundError } = require('../../utils/errors');
 const { Course, Category, User, Chapter } = require('../../models');
 function getCondition() {
     return {
@@ -125,6 +126,8 @@ router.get('/:id', async (req, res) => {
 })
 router.post('/', async (req, res) => {
     try {
+        //用挂载在req的用户id
+        req.body.userId = req.user.id
 
         const body = courseFilterBody(req.body)
         await Course.create(body)

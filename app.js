@@ -1,14 +1,23 @@
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
-var logger = require('morgan');
+const logger = require('morgan');
+const adminAuth = require('./middlewares/admin-auth')
+require('dotenv').config();
 
-const adminRouter = require('./routes/admin/articles')
-const categoryRouter = require('./routes/admin/categories')
-const settingsRouter = require('./routes/admin/settings')
-const usersRouter = require('./routes/admin/users')
-const adminCoursesRouter = require('./routes/admin/courses');
-const chapterCoursesRouter = require('./routes/admin/chapters');
+const authRouters = [
+    { router: require('./routes/admin/articles'), path: '/admin/articles' },
+    { router: require('./routes/admin/categories'), path: '/admin/categories' },
+    { router: require('./routes/admin/settings'), path: '/admin/settings' },
+    { router: require('./routes/admin/users'), path: '/admin/users' },
+    { router: require('./routes/admin/courses'), path: '/admin/courses' },
+    { router: require('./routes/admin/chapters'), path: '/admin/chapters' },
+]
+const unAuthRouters = [
+    { router: require('./routes/admin/auth'), path: '/admin/auth' },
+
+]
+
 var app = express();
 
 app.use(logger('dev'));
@@ -16,11 +25,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+authRouters.forEach(item => app.use(item.path, adminAuth, item.router))
+unAuthRouters.forEach(item => app.use(item.path, item.router))
 
-app.use('/admin/articles', adminRouter)
-app.use('/admin/categories', categoryRouter)
-app.use('/admin/settings', settingsRouter)
-app.use('/admin/users', usersRouter)
-app.use('/admin/courses', adminCoursesRouter);
-app.use('/admin/chapters', chapterCoursesRouter);
 module.exports = app;

@@ -2,9 +2,9 @@ const express = require('express');
 const { Op } = require("sequelize")
 const { Setting } = require('../../models')
 const router = express.Router();
-const { NotFoundError, success, failure } = require('../../utils/response');
+const { success, failure } = require('../../utils/responses');
 const { settingsFilterBody } = require('../../utils/filter-req');
-
+const { NotFoundError } = require('../../utils/errors');
 const getList = async () => {
     const setting = await Setting.findOne()
     if (!setting) {

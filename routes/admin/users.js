@@ -3,8 +3,8 @@ const { Op } = require("sequelize")
 const { User } = require('../../models')
 const router = express.Router();
 const { usersFilterBody } = require('../../utils/filter-req');
-const { NotFoundError, success, failure } = require('../../utils/response');
-// const isPasswordValid = bcrypt.compareSync("123123", "加密后的密码");
+const { success, failure } = require('../../utils/responses');
+const { NotFoundError } = require('../../utils/errors');
 
 // if (isPasswordValid) {
 //     // ...
