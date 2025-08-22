@@ -58,5 +58,5 @@ const chaptersFilterBody = (body) => {
 }
 module.exports = {
     articleFilterBody,
-    categoryFilterBody, settingsFilterBody, usersFilterBody, courseFilterBody
+    categoryFilterBody, settingsFilterBody, usersFilterBody, courseFilterBody, chaptersFilterBody
 }

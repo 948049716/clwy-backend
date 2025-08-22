@@ -2,6 +2,8 @@
 const {
   Model
 } = require('sequelize');
+const moment = require('moment');
+moment.locale('zh-cn');
 module.exports = (sequelize, DataTypes) => {
   class Article extends Model {
     /**
@@ -46,6 +48,18 @@ module.exports = (sequelize, DataTypes) => {
         }
       }
 
+    },
+    createdAt: {
+      type: DataTypes.DATE,
+      get() {
+        return moment(this.getDataValue("createdAt")).format("LL");
+      }
+    },
+    updatedAt: {
+      type: DataTypes.DATE,
+      get() {
+        return moment(this.getDataValue("updatedAt")).format("LL");
+      }
     },
 
   }, {

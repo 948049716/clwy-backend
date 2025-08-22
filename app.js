@@ -12,9 +12,18 @@ const authRouters = [
     { router: require('./routes/admin/users'), path: '/admin/users' },
     { router: require('./routes/admin/courses'), path: '/admin/courses' },
     { router: require('./routes/admin/chapters'), path: '/admin/chapters' },
+    /**前台 */
 ]
 const unAuthRouters = [
     { router: require('./routes/admin/auth'), path: '/admin/auth' },
+    /**前台 */
+    { router: require('./routes/user/index'), path: '/user/index' },
+    { router: require('./routes/user/categories'), path: '/user/categories' },
+    { router: require('./routes/user/courses'), path: '/user/courses' },
+    { router: require('./routes/user/chapters'), path: '/user/chapters' },
+    { router: require('./routes/user/articles'), path: '/user/articles' },
+    { router: require('./routes/user/settings'), path: '/user/settings' },
+    { router: require('./routes/user/search'), path: '/user/search' },
 
 ]
 
