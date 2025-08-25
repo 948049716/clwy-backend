@@ -18,6 +18,12 @@ module.exports = (sequelize, DataTypes) => {
       models.Course.belongsTo(models.Category, { as: 'category' });
       models.Course.belongsTo(models.User, { as: 'user' });
       models.Course.hasMany(models.Chapter, { as: 'chapter' })
+      // 这里要用belongsToMany，来实现多对多关联，并且用through，也就是说要通过Likes中间表来实现关联。
+      // 中间还加了个foreignKey，它是用来指明中间表里关联用的外键叫什么。
+      // 通常来说，关联用的外键命名规范的话，是不需要明确指定foreignKey的。只有命名不规范的时候，才会用到foreignKey。但是在多对多关联里，不指定的话，会造成一个 Bug，会导致前面的添加点赞失败。
+      // 可以将foreignKey删掉，重新提交一下，提示我们：课程 ID 字段定义了两次。这是Sequelize自身的问题，大家小心一点，将它定义出来就好。测完后，记得将它恢复。
+      models.Course.belongsToMany(models.User, { through: models.Like, foreignKey: 'courseId', as: 'likeUsers' });
+
     }
 
   }
