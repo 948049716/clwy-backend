@@ -1,7 +1,7 @@
 
 /**自定义404类 */
 const createError = require('http-errors');
-
+const multer = require('multer');
 
 const success = ({ res, data = {}, message = '请求成功', code = 200 }) => {
     res.status(code).json({ data: data, message: message, status: true })
@@ -15,6 +15,14 @@ const failure = ({ res, error, data = {}, message = '服务器错误', code = 50
     } else if (error instanceof createError.HttpError) {  // http-errors 库创建的错误
         code = error.status;
         message = error.message;
+    } else if (error instanceof multer.MulterError) {
+        if (error.code === 'LIMIT_FILE_SIZE') {
+            statusCode = 413;
+            message = '文件大小超出限制。';
+        } else {
+            statusCode = 400;
+            message = error.message;
+        }
     }
     // if (error.name === 'NotFound') {
     //     code = 404

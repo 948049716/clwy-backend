@@ -8,6 +8,7 @@ require('dotenv').config();
 const cors = require('cors')
 
 const routers = [
+    { router: require('./routes/upload'), path: '/upload', middlewares: [adminAuth] },
     { router: require('./routes/admin/articles'), path: '/admin/articles', middlewares: [adminAuth] },
     { router: require('./routes/admin/categories'), path: '/admin/categories', middlewares: [adminAuth] },
     { router: require('./routes/admin/settings'), path: '/admin/settings', middlewares: [adminAuth] },
