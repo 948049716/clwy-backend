@@ -6,6 +6,8 @@ const { success, failure } = require('../utils/responses');
 module.exports = async (req, res, next) => {
     try {
         const { token } = req.headers
+        console.log(token, '====');
+
         if (!token) {
             throw new UnauthorizedError('当前接口需要登录')
         }

@@ -46,47 +46,39 @@ router.get('/', async (req, res) => {
             order: [['id', 'DESC']],
             ...getCondition(),
             limit: pageSize,
-            offset: (currentPage - 1) * pageSize
+            offset: (currentPage - 1) * pageSize,
+            where: {}
         }
 
         if (categoryId) {
-            condition.where = {
-                categoryId: {
-                    [Op.eq]: categoryId
-                }
+            condition.where.categoryId = {
+                [Op.eq]: categoryId
+
             };
         }
 
         if (userId) {
-            condition.where = {
-                userId: {
-                    [Op.eq]: userId
-                }
+            condition.where.userId = {
+                [Op.eq]: userId
             };
         }
 
         if (name) {
-            condition.where = {
-                name: {
-                    [Op.like]: `%${name}%`
-                }
+            condition.where.name = {
+                [Op.like]: `%${name}%`
             };
         }
 
         if (recommended) {
-            condition.where = {
-                recommended: {
-                    // 需要转布尔值
-                    [Op.eq]: recommended === 'true'
-                }
+            condition.where.recommended = {
+                // 需要转布尔值
+                [Op.eq]: recommended === 'true'
             };
         }
 
         if (introductory) {
-            condition.where = {
-                introductory: {
-                    [Op.eq]: introductory === 'true'
-                }
+            condition.where.introductory = {
+                [Op.eq]: introductory === 'true'
             };
         }
 

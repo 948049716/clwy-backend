@@ -91,7 +91,9 @@ router.post('/', async (req, res) => {
     try {
 
         const body = chaptersFilterBody(req.body)
-        await Chapter.create(body)
+
+        const chapter = await Chapter.create(body)
+        await Course.increment('chaptersCount', { where: { id: chapter.courseId } })
         //200状态么和201不同， 201表示请求成功并且创建新的资源 更专业
         success({ res, code: 201, message: '创建成功' })
 
@@ -111,6 +113,8 @@ router.delete('/:id', async (req, res) => {
 
         //删除
         await chapter.destroy()
+        await Course.decrement('chaptersCount', { where: { id: chapter.courseId } })
+
         success({ res, message: '删除成功' })
 
     } catch (error) {

@@ -25,42 +25,31 @@ router.get('/', async (req, res) => {
         let { email, username, nickname, role, currentPage, pageSize } = req.query
         pageSize = Math.abs(Number(pageSize || 10))
         currentPage = Math.abs(Number(currentPage || 1))
+
+
         const condition = {
-            // order: [['id', 'DESC']],
+            where: {},
+            order: [['id', 'DESC']],
             limit: pageSize,
             offset: (currentPage - 1) * pageSize
-        }
+        };
 
         if (email) {
-            condition.where = {
-                email: {
-                    [Op.eq]: email
-                }
-            };
+            condition.where.email = email;
         }
 
         if (username) {
-            condition.where = {
-                username: {
-                    [Op.eq]: username
-                }
-            };
+            condition.where.username = username;
         }
 
         if (nickname) {
-            condition.where = {
-                nickname: {
-                    [Op.like]: `%${nickname}%`
-                }
+            condition.where.nickname = {
+                [Op.like]: `%${nickname}%`
             };
         }
 
         if (role) {
-            condition.where = {
-                role: {
-                    [Op.eq]: role
-                }
-            };
+            condition.where.role = role;
         }
 
 
@@ -85,6 +74,22 @@ router.get('/', async (req, res) => {
     }
 
 })
+
+/**
+ * 查询当前登录的用户详情
+ * GET /admin/users/me
+ * 还有一个要注意的是，这个新增的方法，必须在/:id路由的上面。这是因为路由是按顺序依次匹配的，上面的匹配到了，就不会继续向下匹配了。
+
+如果你将/me方法，丢在下面了。访问接口的时候，就只会先匹配到/:id方法，它会把me当成是一个id值来进行查询的，这就错了
+ */
+router.get('/me', async function (req, res) {
+    try {
+        const user = req.user;
+        success({ res, message: '查询当前用户信息成功。', data: user });
+    } catch (error) {
+        failure({ res, error });
+    }
+});
 
 router.get('/:id', async (req, res) => {
     try {
@@ -135,5 +140,8 @@ router.put('/:id', async (req, res) => {
 
 }
 )
+
+
+
 
 module.exports = router;
