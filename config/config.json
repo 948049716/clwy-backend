@@ -18,7 +18,7 @@
   },
   "production": {
     "username": "root",
-    "password": "admin123",
+    "password": "c4ed5c9685514327",
     "database": "database_production",
     "host": "127.0.0.1",
     "dialect": "mysql",

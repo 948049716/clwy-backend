@@ -11,8 +11,9 @@ var http = require('http');
 /**
  * Get port from environment and store in Express.
  */
-
-var port = normalizePort(process.env.PORT || '3000');
+const myPort = process.env.PORT || '3000'
+var port = normalizePort(myPort);
+console.log('服务启动在' + myPort + '端口，当前环境：' + process.env.NODE_ENV)
 app.set('port', port);
 
 /**
