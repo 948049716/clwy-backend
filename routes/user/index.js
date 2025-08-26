@@ -38,7 +38,7 @@ router.get('/', async function (req, res, next) {
         success({ res, data: { recommended, likes, introductory } })
 
     } catch (error) {
-        failure(res, error);
+        failure({ res, error });
     }
 });
 
