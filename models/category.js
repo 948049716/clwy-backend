@@ -41,7 +41,7 @@ module.exports = (sequelize, DataTypes) => {
         async isUnique(value) {
           const category = await Category.findOne({ where: { name: value } })
           if (category) {
-            throw new Error('名称已存在，请选择其他名称。');
+            throw BadRequest('名称已存在，请选择其他名称。');
           }
         }
       }
@@ -56,7 +56,7 @@ module.exports = (sequelize, DataTypes) => {
         isInt: { msg: '排序必须为整数。' },
         isPositive(value) {
           if (value <= 0) {
-            throw new Error('排序必须是正整数。');
+            throw BadRequest('排序必须是正整数。');
           }
         }
       }

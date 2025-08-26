@@ -4,12 +4,12 @@ const { Article } = require('../../models')
 const router = express.Router();
 const { articleFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound } = require('http-errors');
 const getArticle = async (req) => {
     const { id } = req.params
     const article = await Article.findByPk(id)
     if (!article) {
-        throw new NotFoundError(`ID：${id}文章不存在`)
+        throw new NotFound(`ID：${id}文章不存在`)
     }
     return article
 

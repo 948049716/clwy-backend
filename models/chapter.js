@@ -26,7 +26,7 @@ module.exports = (sequelize, DataTypes) => {
         async isPresent(value) {
           const course = await sequelize.models.Course.findByPk(value)
           if (!course) {
-            throw new Error(`ID为：${value} 的课程不存在。`);
+            throw BadRequest(`ID为：${value} 的课程不存在。`);
           }
         }
       }
@@ -56,7 +56,7 @@ module.exports = (sequelize, DataTypes) => {
         isInt: { msg: '排序必须为整数。' },
         isPositive(value) {
           if (value <= 0) {
-            throw new Error('排序必须是正整数。');
+            throw BadRequest('排序必须是正整数。');
           }
         }
       }

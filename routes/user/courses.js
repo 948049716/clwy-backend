@@ -8,7 +8,7 @@ router.get('/', async (req, res) => {
         let { categoryId } = req.query
 
         if (!categoryId) {
-            throw new Error('分类ID必填')
+            throw BadRequest('分类ID必填')
         }
         const condition = {
             attributes: { exclude: ['CategoryId', 'UserId'] },
@@ -43,7 +43,7 @@ router.get('/:id', async (req, res) => {
             }]
         })
         if (!course) {
-            throw new NotFoundError(`ID: ${id}的课程未找到。`)
+            throw new NotFound(`ID: ${id}的课程未找到。`)
         }
         success({ res, data: course })
     } catch (error) {

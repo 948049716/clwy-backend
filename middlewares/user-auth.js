@@ -1,6 +1,6 @@
 const jwt = require('jsonwebtoken');
 const { User } = require('../models');
-const { UnauthorizedError } = require('../utils/errors');
+const { Unauthorized } = require('http-errors');
 const { success, failure } = require('../utils/responses');
 
 module.exports = async (req, res, next) => {
@@ -9,7 +9,7 @@ module.exports = async (req, res, next) => {
 
 
         if (!token) {
-            throw new UnauthorizedError('当前接口需要登录')
+            throw new Unauthorized('当前接口需要登录')
         }
         const decoded = jwt.verify(token, process.env.SECRET)
         //从token中解析出用户id

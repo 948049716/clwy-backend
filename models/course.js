@@ -38,7 +38,7 @@ module.exports = (sequelize, DataTypes) => {
         async isPresent(value) {
           const category = await sequelize.models.Category.findByPk(value)
           if (!category) {
-            throw new Error(`ID为：${value} 的分类不存在。`);
+            throw BadRequest(`ID为：${value} 的分类不存在。`);
           }
         }
       }
@@ -52,7 +52,7 @@ module.exports = (sequelize, DataTypes) => {
         async isPresent(value) {
           const user = await sequelize.models.User.findByPk(value)
           if (!user) {
-            throw new Error(`ID为：${value} 的用户不存在。`);
+            throw BadRequest(`ID为：${value} 的用户不存在。`);
           }
         }
       }

@@ -1,7 +1,7 @@
 const express = require('express');
 const { failure, success } = require('../../utils/responses');
 const { User } = require('../../models');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound } = require('http-errors');
 const router = express.Router();
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken');
@@ -37,19 +37,19 @@ router.post('/login', async (req, res) => {
     try {
         const { username, email, password } = req.body;
         if (!username && !email) {
-            throw new Error('请输入用户名或邮箱')
+            throw BadRequest('请输入用户名或邮箱')
         }
         if (!password) {
-            throw new Error('请输入密码')
+            throw BadRequest('请输入密码')
         }
 
         const user = await User.findOne({ where: { [Op.or]: [{ email: email || '' }, { username: username || '' }] } })
         if (!user) {
-            throw new NotFoundError('用户不存在')
+            throw new NotFound('用户不存在')
         }
         const isPasswordValid = bcrypt.compareSync(password, user.password);
         if (!isPasswordValid) {
-            throw new Error('密码错误')
+            throw BadRequest('密码错误')
         }
 
         const token = jwt.sign({ userId: user.id }, process.env.SECRET, { expiresIn: process.env.EXPIRES_TIME })

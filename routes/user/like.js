@@ -2,20 +2,20 @@ const express = require('express')
 const router = express.Router()
 const { Like, Course, User } = require('../../models')
 const { failure, success } = require('../../utils/responses')
-const { BadRequestError } = require('../../utils/errors')
+const { BadRequest } = require('http-errors')
 const { findListPagination, pagination } = require('../../utils/pagination')
 
 router.post('/', async (req, res) => {
     try {
         const { courseId } = req.body
         if (!courseId) {
-            throw new BadRequestError('课程ID不能为空。')
+            throw new BadRequest('课程ID不能为空。')
 
         }
         const userId = req.userId
         const course = await Course.findOne({ where: { id: courseId } })
         if (!course) {
-            throw new NotFoundError(`ID: ${courseId}的课程未找到。`)
+            throw new NotFound(`ID: ${courseId}的课程未找到。`)
         }
         const like = await Like.findOne({ where: { userId, courseId } })
         if (!like) {

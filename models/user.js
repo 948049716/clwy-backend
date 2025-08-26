@@ -3,6 +3,7 @@ const {
   Model
 } = require('sequelize');
 const bcrypt = require('bcryptjs');
+const { BadRequest } = require('http-errors');
 module.exports = (sequelize, DataTypes) => {
   class User extends Model {
     /**
@@ -28,7 +29,7 @@ module.exports = (sequelize, DataTypes) => {
         async isUnique(value) {
           const user = await User.findOne({ where: { email: value } })
           if (user) {
-            throw new Error('邮箱已存在，请直接登录。');
+            throw BadRequest('邮箱已存在，请直接登录。');
           }
         }
       }
@@ -43,7 +44,7 @@ module.exports = (sequelize, DataTypes) => {
         async isUnique(value) {
           const user = await User.findOne({ where: { username: value } })
           if (user) {
-            throw new Error('用户名已经存在。');
+            throw BadRequest('用户名已经存在。');
           }
         }
       },
@@ -59,12 +60,12 @@ module.exports = (sequelize, DataTypes) => {
         set(value) {
           // 检查是否为空
           if (!value) {
-            throw new Error('密码必须填写。');
+            throw BadRequest('密码必须填写。');
           }
 
           // 检查长度
           if (value.length < 6 || value.length > 45) {
-            throw new Error('密码长度必须是6 ~ 45之间。');
+            throw BadRequest('密码长度必须是6 ~ 45之间。');
           }
 
           // 如果通过所有验证，进行hash处理并设置值

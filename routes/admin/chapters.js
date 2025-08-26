@@ -4,12 +4,12 @@ const { Chapter, Course } = require('../../models')
 const router = express.Router();
 const { chaptersFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound } = require('http-errors');
 const getList = async (req) => {
     const { id } = req.params
     const chapter = await Chapter.findByPk(id, getCondition())
     if (!chapter) {
-        throw new NotFoundError(`ID：${id}不存在`)
+        throw new NotFound(`ID：${id}不存在`)
     }
     return chapter
 
@@ -28,7 +28,7 @@ router.get('/', async (req, res) => {
 
         let { courseId, title, currentPage, pageSize } = req.query
         if (!courseId) {
-            throw new Error('获取章节列表失败，课程ID不能为空。');
+            throw BadRequest('获取章节列表失败，课程ID不能为空。');
         }
         pageSize = Math.abs(Number(pageSize || 10))
         currentPage = Math.abs(Number(currentPage || 1))
@@ -108,7 +108,7 @@ router.delete('/:id', async (req, res) => {
         // const count = await Chapter.count({ where: { courseeId: req.params.id } })
 
         // if (count > 0) {
-        //     throw new Error('当前章节有课程，无法删除')
+        //     throw BadRequest('当前章节有课程，无法删除')
         // }
 
         //删除

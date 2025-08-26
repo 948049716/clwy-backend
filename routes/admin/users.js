@@ -4,7 +4,7 @@ const { User } = require('../../models')
 const router = express.Router();
 const { usersFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound } = require('http-errors');
 
 // if (isPasswordValid) {
 //     // ...
@@ -14,7 +14,7 @@ const getList = async (req) => {
     const { id } = req.params
     const users = await User.findByPk(id)
     if (!users) {
-        throw new NotFoundError(`ID：${id}不存在`)
+        throw new NotFound(`ID：${id}不存在`)
     }
     return users
 

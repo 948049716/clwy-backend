@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { Course, Category, Chapter, User } = require('../../models');
-const { NotFoundError } = require("../../utils/errors");
+const { NotFound } = require("http-errors");
 const { success, failure } = require('../../utils/responses');
 
 /**
@@ -31,7 +31,7 @@ router.get('/:id', async function (req, res) {
 
         const chapter = await Chapter.findByPk(id, condition);
         if (!chapter) {
-            throw new NotFoundError(`ID: ${id}的章节未找到。`)
+            throw new NotFound(`ID: ${id}的章节未找到。`)
         }
 
         // 同属一个课程的所有章节

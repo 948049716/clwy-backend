@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { Setting } = require('../../models');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound } = require('http-errors');
 const { success, failure } = require('../../utils/responses');
 
 
@@ -13,7 +13,7 @@ router.get('/', async function (req, res) {
     try {
         const setting = await Setting.findOne();
         if (!setting) {
-            throw new NotFoundError('未找到系统设置，请联系管理员。')
+            throw new NotFound('未找到系统设置，请联系管理员。')
         }
 
         success({ res, message: '查询系统信息成功。', data: { setting } });

@@ -3,7 +3,7 @@ const { Op } = require("sequelize")
 const router = express.Router();
 const { courseFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound, Conflict } = require('http-errors');
 const { Course, Category, User, Chapter } = require('../../models');
 function getCondition() {
     return {
@@ -27,7 +27,7 @@ const getList = async (req) => {
     const { id } = req.params
     const course = await Course.findByPk(id, getCondition())
     if (!course) {
-        throw new NotFoundError(`ID：${id}不存在`)
+        throw new NotFound(`ID：${id}不存在`)
     }
     return course
 
@@ -138,7 +138,7 @@ router.delete('/:id', async (req, res) => {
         const count = await Chapter.count({ where: { courseId: req.params.id } })
 
         if (count > 0) {
-            throw new Error('当前课程有关联章节，无法删除')
+            throw Conflict('当前课程有关联章节，无法删除')
         }
         //删除
         await course.destroy()

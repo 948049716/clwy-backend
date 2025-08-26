@@ -4,12 +4,14 @@ const { Category, Course } = require('../../models')
 const router = express.Router();
 const { categoryFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
-const { NotFoundError } = require('../../utils/errors');
+const { NotFound } = require('http-errors');
+const { Conflict } = require('http-errors')
+
 const getList = async (req) => {
     const { id } = req.params
     const categories = await Category.findByPk(id)
     if (!categories) {
-        throw new NotFoundError(`ID：${id}不存在`)
+        throw new NotFound(`ID：${id}不存在`)
     }
     return categories
 
@@ -90,7 +92,9 @@ router.delete('/:id', async (req, res) => {
         const count = await Course.count({ where: { categoryId: req.params.id } })
 
         if (count > 0) {
-            throw new Error('当前分类有课程，无法删除')
+            throw new Conflict('当前分类有课程，无法删除。');
+
+            // throw BadRequest('当前分类有课程，无法删除')
         }
 
         //删除
