@@ -21,7 +21,10 @@ const findListPagination = async (query, queryFn) => {
     const { currentPage, pageSize, offset } = pagination(query)
 
     const paginationCondition = { limit: pageSize, offset, order: [['id', 'desc']] }
+
     const { count, rows } = await queryFn(paginationCondition)
+    console.log(count, rows, 'paginationCondition');
+
     return {
         data: rows, pagination: {
             total: count,

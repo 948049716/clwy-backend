@@ -23,6 +23,7 @@ module.exports = async (req, res, next) => {
         }
         // 如果通过验证，将 user 对象挂载到 req 上，方便后续中间件或路由使用
         req.user = user;
+        req.userId = user.id;
         next()
 
     } catch (error) {
