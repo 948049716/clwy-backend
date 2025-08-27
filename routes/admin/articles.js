@@ -17,21 +17,28 @@ const getArticle = async (req) => {
 router.get('/', async (req, res) => {
     try {
 
-        let { title, currentPage, pageSize } = req.query
+        let { title, currentPage, pageSize, deleted } = req.query
         pageSize = Math.abs(Number(pageSize || 10))
         currentPage = Math.abs(Number(currentPage || 1))
         const condition = {
             // order: [['id', 'DESC']],
+            where: {},
             limit: pageSize,
             offset: (currentPage - 1) * pageSize
         }
 
-        if (title) {
-            condition.where = {
-                title: {
-                    [Op.like]: `%${title}%`
 
-                }
+        /**查询软删除文章 */
+        if (deleted === 'true') {
+            condition.paranoid = false;
+            condition.where.deletedAt = {
+                [Op.not]: null
+            }
+        }
+        if (title) {
+            condition.where.title = {
+                [Op.like]: `%${title}%`
+
             }
         }
 
@@ -81,17 +88,65 @@ router.post('/', async (req, res) => {
 
     }
 })
-router.delete('/:id', async (req, res) => {
+/**
+ * 从回收站恢复
+ * POST /admin/articles/restore
+ */
+router.post('/restore', async function (req, res) {
     try {
-        const article = await getArticle(req)
-        //删除
-        await article.destroy()
-        success({ res, message: '删除成功' })
+        const { ids } = req.body;
 
+        await Article.restore({ where: { id: ids } });
+        success({ res, message: '已恢复成功。' })
     } catch (error) {
-        failure({ res, error, message: '删除文章失败' })
+        failure({ res, error });
     }
-})
+});
+
+/**
+ * 删除到回收站
+ * POST /admin/articles/delete
+ */
+router.post('/delete', async function (req, res) {
+    try {
+        const { ids } = req.body;
+
+        await Article.destroy({ where: { id: ids } });
+        success({ res, message: '已删除到回收站。' });
+    } catch (error) {
+        failure({ res, error });
+    }
+});
+/**
+ * 彻底删除
+ * POST /admin/articles/force_delete
+ */
+router.post('/force_delete', async function (req, res,) {
+    try {
+        const { ids } = req.body;
+
+        await Article.destroy({
+            where: { id: ids },
+            force: true //彻底删除
+        });
+        success({ res, message: '已彻底删除。' });
+    } catch (error) {
+        failure({ res, error });
+    }
+});
+
+// /**彻底删除 */
+// router.delete('/:id', async (req, res) => {
+//     try {
+//         const article = await getArticle(req)
+//         //删除
+//         await article.destroy()
+//         success({ res, message: '删除成功' })
+
+//     } catch (error) {
+//         failure({ res, error, message: '删除文章失败' })
+//     }
+// })
 
 router.put('/:id', async (req, res) => {
     try {

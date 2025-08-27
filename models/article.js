@@ -60,10 +60,14 @@ module.exports = (sequelize, DataTypes) => {
       get() {
         return moment(this.getDataValue("updatedAt")).format("LL");
       }
-    },
+    }, deletedAt: {
+      type: DataTypes.DATE
+    }
 
   }, {
     sequelize,
+    /**软删除生效 */
+    paranoid: true,
     modelName: 'Article',
   });
   return Article;
