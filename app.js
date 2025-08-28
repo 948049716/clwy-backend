@@ -20,7 +20,7 @@ const routers = [
     { router: require('./routes/admin/users'), path: '/admin/users', middlewares: [adminAuth] },
     { router: require('./routes/admin/courses'), path: '/admin/courses', middlewares: [adminAuth] },
     { router: require('./routes/admin/chapters'), path: '/admin/chapters', middlewares: [adminAuth] },
-    { router: require('./routes/admin/auth'), path: '/admin/auth', middlewares: [] },
+    { router: require('./routes/admin/auth'), path: '/admin/auth', middlewares: [captcha] },
     /**前台 */
     { router: require('./routes/user/index'), path: '/user/index', middlewares: [] },
     { router: require('./routes/user/categories'), path: '/user/categories', middlewares: [] },
