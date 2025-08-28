@@ -5,10 +5,14 @@ const logger = require('morgan');
 const adminAuth = require('./middlewares/admin-auth')
 const userAuth = require('./middlewares/user-auth')
 require('dotenv').config();
-const cors = require('cors')
+const cors = require('cors');
+const captcha = require('./middlewares/captcha');
 
 const routers = [
+    /**通用 */
     { router: require('./routes/upload'), path: '/upload', middlewares: [adminAuth] },
+    { router: require('./routes/captcha'), path: '/captcha', middlewares: [] },
+    /**后台 */
     { router: require('./routes/admin/attachment'), path: '/admin/attachment', middlewares: [adminAuth] },
     { router: require('./routes/admin/articles'), path: '/admin/articles', middlewares: [adminAuth] },
     { router: require('./routes/admin/categories'), path: '/admin/categories', middlewares: [adminAuth] },
@@ -25,7 +29,7 @@ const routers = [
     { router: require('./routes/user/articles'), path: '/user/articles', middlewares: [] },
     { router: require('./routes/user/settings'), path: '/user/settings', middlewares: [userAuth] },
     { router: require('./routes/user/search'), path: '/user/search', middlewares: [userAuth] },
-    { router: require('./routes/user/auth'), path: '/user/auth', middlewares: [] },
+    { router: require('./routes/user/auth'), path: '/user/auth', middlewares: [captcha] },
     { router: require('./routes/user/user'), path: '/user/user', middlewares: [userAuth] },
     { router: require('./routes/user/like'), path: '/user/like', middlewares: [userAuth] }
 ]
