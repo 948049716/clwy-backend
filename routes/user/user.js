@@ -16,7 +16,7 @@ router.get('/me', async function (req, res) {
         const user = await getUser(req);
         success({ res, message: '查询当前用户信息成功。', data: user });
     } catch (error) {
-        failure(res, error);
+        failure({ res, error });
     }
 });
 

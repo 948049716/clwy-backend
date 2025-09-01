@@ -73,6 +73,12 @@ module.exports = (sequelize, DataTypes) => {
         return moment(this.getDataValue("updatedAt")).format("LL");
       }
     },
+    free: {
+      type: DataTypes.BOOLEAN,
+      validate: {
+        isIn: { args: [[true, false]], msg: '是否免费章节的值必须是，是：true 否：false。' }
+      }
+    },
 
   }, {
     sequelize,

@@ -41,7 +41,7 @@ const courseFilterBody = (body) => {
         image,
         recommended,
         introductory,
-        content } = body
+        content, free } = body
     return {
         categoryId,
         userId,
@@ -49,12 +49,12 @@ const courseFilterBody = (body) => {
         image,
         recommended,
         introductory,
-        content
+        content, free
     }
 }
 const chaptersFilterBody = (body) => {
-    const { courseId, title, content, video, rank } = body
-    return { courseId, title, content, video, rank }
+    const { courseId, title, content, video, rank, free } = body
+    return { courseId, title, content, video, rank, free }
 }
 module.exports = {
     articleFilterBody,
