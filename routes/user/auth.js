@@ -1,11 +1,13 @@
 const express = require('express');
+const sendMail = require('../../utils/mail');
 const { failure, success } = require('../../utils/responses');
 const { User } = require('../../models');
-const { NotFound } = require('http-errors');
+const { NotFound, BadRequest } = require('http-errors');
 const router = express.Router();
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken');
 const { Op } = require('sequelize');
+const { mailProducer } = require('../../utils/rabbit-mq');
 
 router.post('/signIn', async (req, res) => {
 
@@ -22,6 +24,19 @@ router.post('/signIn', async (req, res) => {
             role: 0,
             sex: sex || 2
         })
+        // 将邮件发送请求放入队列
+        const msg = {
+            to: user.email,
+            subject: '「长乐未央」的注册成功通知',
+            html: `
+          您好，<span style="color: red">${user.nickname}</span>。<br><br>
+          恭喜，您已成功注册会员！<br><br>
+          请访问<a href="https://clwy.cn">「长乐未央」</a>官网，了解更多。<br><br>
+          ━━━━━━━━━━━━━━━━<br>
+          长乐未央
+        `,
+        };
+        await mailProducer(msg);
         // 返回的数据里，要从user对象的dataValues中，delete掉密码字段，这是sequelize里的固定用法。
         delete user.dataValues.password;         // 删除密码
         success({ res, message: '注册成功', code: 201, data: user })

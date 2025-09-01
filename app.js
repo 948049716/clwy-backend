@@ -1,10 +1,12 @@
+require('dotenv').config();
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const adminAuth = require('./middlewares/admin-auth')
 const userAuth = require('./middlewares/user-auth')
-require('dotenv').config();
+// 启动邮件消费者
+const { mailConsumer } = require('./utils/rabbit-mq');
 const cors = require('cors');
 const captcha = require('./middlewares/captcha');
 
@@ -52,6 +54,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+(async () => {
+    await mailConsumer();
+    console.log('邮件消费者已启动');
+})();
 // 前台路由配置
 routers.forEach(item => app.use(item.path, ...item.middlewares, item.router))
 

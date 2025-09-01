@@ -17,10 +17,10 @@ const failure = ({ res, error, data = {}, message = '服务器错误', code = 50
         message = error.message;
     } else if (error instanceof multer.MulterError) {
         if (error.code === 'LIMIT_FILE_SIZE') {
-            statusCode = 413;
+            code = 413;
             message = '文件大小超出限制。';
         } else {
-            statusCode = 400;
+            code = 400;
             message = error.message;
         }
     }
