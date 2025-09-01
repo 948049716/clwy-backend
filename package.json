@@ -27,7 +27,9 @@
     "redis": "^5.8.2",
     "sequelize": "^6.37.7",
     "svg-captcha": "^1.4.0",
-    "uuid": "^11.1.0"
+    "uuid": "^11.1.0",
+    "winston": "^3.17.0",
+    "winston-mysql": "^1.1.1"
   },
   "devDependencies": {
     "cross-env": "^10.0.0"

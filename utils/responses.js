@@ -2,6 +2,7 @@
 /**自定义404类 */
 const createError = require('http-errors');
 const multer = require('multer');
+const logger = require('./logger');
 
 const success = ({ res, data = {}, message = '请求成功', code = 200 }) => {
     res.status(code).json({ data: data, message: message, status: true })
@@ -23,27 +24,11 @@ const failure = ({ res, error, data = {}, message = '服务器错误', code = 50
             code = 400;
             message = error.message;
         }
+    } else {  // 其他未知错误
+
+        logger.error('服务器错误：', error);
     }
-    // if (error.name === 'NotFound') {
-    //     code = 404
-    //     message = '请求资源不存在'
-    // }
-    // if (error.name === 'BadRequest') {
-    //     code = 400
-    //     message = '请求参数有误'
-    // }
-    // if (error.name === 'Unauthorized') {
-    //     code = 401
-    //     message = '认证失败'
-    // }
-    // if (error.name === 'TokenExpiredError') {
-    //     code = 401
-    //     message = 'token过期'
-    // }
-    // if (error.name === 'JsonWebTokenError') {
-    //     code = 401
-    //     message = 'token无效'
-    // }
+
     res.status(code).json({ data, status: false, errors: error.name, message: Array.isArray(message) ? message : [message] })
 }
 

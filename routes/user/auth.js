@@ -31,9 +31,9 @@ router.post('/signIn', async (req, res) => {
             html: `
           您好，<span style="color: red">${user.nickname}</span>。<br><br>
           恭喜，您已成功注册会员！<br><br>
-          请访问<a href="https://clwy.cn">「长乐未央」</a>官网，了解更多。<br><br>
+          请访问<a href="https://miong.cn">「Miong」</a>官网，了解更多。<br><br>
           ━━━━━━━━━━━━━━━━<br>
-          长乐未央
+          Miong
         `,
         };
         await mailProducer(msg);

@@ -5,7 +5,7 @@ const router = express.Router();
 const { Op } = require('sequelize')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken');
-
+const { BadRequest } = require('http-errors')
 
 router.post('/login', async (req, res) => {
 

@@ -16,6 +16,7 @@ const routers = [
     { router: require('./routes/captcha'), path: '/captcha', middlewares: [] },
     /**后台 */
     { router: require('./routes/admin/attachment'), path: '/admin/attachment', middlewares: [adminAuth] },
+    { router: require('./routes/admin/logs'), path: '/admin/logs', middlewares: [adminAuth] },
     { router: require('./routes/admin/articles'), path: '/admin/articles', middlewares: [adminAuth] },
     { router: require('./routes/admin/categories'), path: '/admin/categories', middlewares: [adminAuth] },
     { router: require('./routes/admin/settings'), path: '/admin/settings', middlewares: [adminAuth] },
@@ -56,7 +57,6 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 (async () => {
     await mailConsumer();
-    console.log('邮件消费者已启动');
 })();
 // 前台路由配置
 routers.forEach(item => app.use(item.path, ...item.middlewares, item.router))
