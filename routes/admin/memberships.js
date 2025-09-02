@@ -60,7 +60,7 @@ router.post('/', async function (req, res) {
         const body = filterBody(req);
 
         const membership = await Membership.create(body);
-        await clearCache();
+        // await clearCache();
 
         success({ res, message: '创建大会员成功。', data: { membership }, code: 201 });
     } catch (error) {
@@ -78,7 +78,7 @@ router.put('/:id', async function (req, res) {
         const body = filterBody(req);
 
         await membership.update(body);
-        await clearCache(membership);
+        // await clearCache(membership);
 
         success({ res, message: '更新大会员成功。', data: { membership } });
     } catch (error) {
@@ -94,7 +94,7 @@ router.delete('/:id', async function (req, res) {
     try {
         const membership = await getMembership(req);
         await membership.destroy();
-        await clearCache(membership);
+        // await clearCache(membership);
 
         success({ res, message: '删除大会员成功。' });
     } catch (error) {

@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { Course, Category, Chapter, User } = require('../../models');
-const { NotFound } = require("http-errors");
+const { NotFound, Forbidden } = require("http-errors");
 const { success, failure } = require('../../utils/responses');
 
 /**
@@ -30,9 +30,12 @@ router.get('/:id', async function (req, res) {
         };
 
         const chapter = await Chapter.findByPk(id, condition);
+
         if (!chapter) {
             throw new NotFound(`ID: ${id}的章节未找到。`)
         }
+        // 检查用户是否能浏览当前章节
+        await checkUserRole(req, chapter);
 
         // 同属一个课程的所有章节
         const chapters = await Chapter.findAll({
@@ -45,5 +48,24 @@ router.get('/:id', async function (req, res) {
         failure({ res, error });
     }
 });
+/**
+ * 检查用户是否能浏览当前章节
+ * @param req
+ * @param chapter
+ * @returns {Promise<void>}
+ */
+async function checkUserRole(req, chapter) {
+    // 如果章节是免费的
+    if (chapter.free) {
+        return;
+    }
+
+    // 检查用户是否有权限访收费章节
+    const allowedRoles = [1, 100]; // 大会员和管理员的角色ID
+    const user = await User.findByPk(req.userId);
+    if (!allowedRoles.includes(user.role)) {
+        throw new Forbidden('您没有权限浏览，请先购买大会员后再访问。');
+    }
+}
 
 module.exports = router;
