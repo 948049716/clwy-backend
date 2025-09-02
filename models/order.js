@@ -19,6 +19,7 @@ module.exports = (sequelize, DataTypes) => {
     totalAmount: DataTypes.DECIMAL,
     paymentMethod: DataTypes.TINYINT,
     status: DataTypes.TINYINT, //订单状态，0 为未支付，1 为已支付，2 为已取消
+    membershipMonths: DataTypes.INTEGER,
     paidAt: {
       type: DataTypes.DATE,
       get() {

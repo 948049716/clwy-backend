@@ -116,6 +116,7 @@ router.post('/', async function (req, res, next) {
         const order = await Order.create({
             outTradeNo: outTradeNo,
             userId: req.userId,
+            membershipMonths: membership.durationMonths,
             subject: membership.name,
             totalAmount: membership.price,
             status: 0,

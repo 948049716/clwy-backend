@@ -37,7 +37,8 @@ const routers = [
     { router: require('./routes/user/auth'), path: '/user/auth', middlewares: [captcha] },
     { router: require('./routes/user/user'), path: '/user/user', middlewares: [userAuth] },
     { router: require('./routes/user/like'), path: '/user/like', middlewares: [userAuth] },
-    { router: require('./routes/user/orders'), path: '/user/order', middlewares: [userAuth] }
+    { router: require('./routes/user/orders'), path: '/user/order', middlewares: [userAuth] },
+    { router: require('./routes/user/alipay'), path: '/user/alipay', middlewares: [] }
 ]
 
 
