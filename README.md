@@ -117,3 +117,7 @@ ALIYUN_REGION=阿里云 OSS Bucket 所在地域名称
   RABBITMQ_URL=
 
 - `RABBITMQ_URL`配置为消息队列服务器地址。
+  PAY_RETURN_URL= 支付验证返回地址
+  ALIPAY_APPID= 支付宝 APPID
+  ALIPAY_PUBLIC_KEY= 支付宝公钥
+  ALIPAY_APP_PRIVATE_KEY= 支付宝私钥

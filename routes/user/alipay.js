@@ -66,7 +66,7 @@ router.post('/pay/:platform', userAuth, async function (req, res, next) {
         const url = alipaySdk.pageExecute(method, 'GET', {
             bizContent,
             returnUrl: `${process.env.PAY_RETURN_URL}/user/alipay/finish`,   // 当支付完成后，支付宝跳转地址
-            notify_url: 'https://api.clwy.cn/alipay/notify',    // 异步通知接口地址
+            notify_url: `${process.env.PAY_RETURN_URL}/user/alipay/notify`,    // 异步通知接口地址
 
 
         });
