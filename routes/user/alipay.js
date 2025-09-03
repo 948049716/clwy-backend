@@ -166,6 +166,9 @@ async function paidSuccess(outTradeNo, tradeNo, paidAt) {
         const order = await Order.findOne({
             where: { outTradeNo: outTradeNo },
             transaction: t,
+            // lock: t.LOCK.SHARE //增加共享锁
+            lock: t.LOCK.UPDATE //增加排他锁
+            // lock: true //增加排他锁简写
         });
 
         // 对于状态已更新的订单，直接返回。防止用户重复请求，重复增加大会员有效期

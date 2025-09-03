@@ -41,9 +41,15 @@ module.exports = (sequelize, DataTypes) => {
       get() {
         return moment(this.getDataValue("updatedAt")).format("LL");
       }
-    }
+    },
+    version: {
+      allowNull: false,
+      type: DataTypes.INTEGER,
+      defaultValue: 0
+    },
   }, {
     sequelize,
+    // version: true, 乐观锁
     modelName: 'Order',
   });
   return Order;
