@@ -15,6 +15,7 @@ const routers = [
   { router: require('./routes/upload'), path: '/upload', middlewares: [adminAuth] },
   { router: require('./routes/captcha'), path: '/captcha', middlewares: [] },
   /**后台 */
+  { router: require('./routes/admin/charts'), path: '/admin/charts', middlewares: [] },
   { router: require('./routes/admin/orders'), path: '/admin/orders', middlewares: [adminAuth] },
   {
     router: require('./routes/admin/memberships'),
