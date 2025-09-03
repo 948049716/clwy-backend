@@ -189,7 +189,7 @@ async function paidSuccess(outTradeNo, tradeNo, paidAt) {
             user.role = 1;
         }
 
-        使用moment.js，增加大会员有效期
+        //    使用moment.js，增加大会员有效期
         user.membershipExpiredAt = moment(user.membershipExpiredAt || new Date())
             .add(order.membershipMonths, 'months')
             .toDate();
