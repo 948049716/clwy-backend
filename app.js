@@ -9,7 +9,7 @@ const userAuth = require('./middlewares/user-auth')
 const { mailConsumer } = require('./utils/rabbit-mq');
 const cors = require('cors');
 const captcha = require('./middlewares/captcha');
-
+const initScheduleTasks = require('./tasks');
 const routers = [
     /**通用 */
     { router: require('./routes/upload'), path: '/upload', middlewares: [adminAuth] },
@@ -59,9 +59,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
+
 (async () => {
     await mailConsumer();
 })();
+initScheduleTasks()  //加载定时任务
+
 // 前台路由配置
 routers.forEach(item => app.use(item.path, ...item.middlewares, item.router))
 
