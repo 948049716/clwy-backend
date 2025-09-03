@@ -6,11 +6,11 @@ module.exports = {
     await queryInterface.addColumn('Orders', 'version', {
       allowNull: false,
       defaultValue: 0,
-      type: Sequelize.INTEGER.UNSIGNED
+      type: Sequelize.INTEGER.UNSIGNED,
     });
   },
 
   async down(queryInterface, Sequelize) {
     await queryInterface.removeColumn('Orders', 'version');
-  }
+  },
 };

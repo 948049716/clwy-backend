@@ -1,7 +1,5 @@
 'use strict';
-const {
-  Model
-} = require('sequelize');
+const { Model } = require('sequelize');
 module.exports = (sequelize, DataTypes) => {
   class Captcha extends Model {
     /**
@@ -13,17 +11,20 @@ module.exports = (sequelize, DataTypes) => {
       // define association here
     }
   }
-  Captcha.init({
-    id: {
-      type: DataTypes.STRING,
-      primaryKey: true,
-      allowNull: false,
-      notNull: { msg: 'captchaId 必须填写。' },
+  Captcha.init(
+    {
+      id: {
+        type: DataTypes.STRING,
+        primaryKey: true,
+        allowNull: false,
+        notNull: { msg: 'captchaId 必须填写。' },
+      },
+      text: DataTypes.STRING,
     },
-    text: DataTypes.STRING
-  }, {
-    sequelize,
-    modelName: 'Captcha',
-  });
+    {
+      sequelize,
+      modelName: 'Captcha',
+    }
+  );
   return Captcha;
 };

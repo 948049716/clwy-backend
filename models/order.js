@@ -1,7 +1,5 @@
 'use strict';
-const {
-  Model
-} = require('sequelize');
+const { Model } = require('sequelize');
 const moment = require('moment');
 
 module.exports = (sequelize, DataTypes) => {
@@ -11,46 +9,49 @@ module.exports = (sequelize, DataTypes) => {
     }
   }
 
-  Order.init({
-    outTradeNo: DataTypes.STRING,
-    tradeNo: DataTypes.STRING,
-    userId: DataTypes.INTEGER,
-    subject: DataTypes.STRING,
-    totalAmount: DataTypes.DECIMAL,
-    paymentMethod: DataTypes.TINYINT,
-    status: DataTypes.TINYINT, //订单状态，0 为未支付，1 为已支付，2 为已取消
-    membershipMonths: DataTypes.INTEGER,
-    paidAt: {
-      type: DataTypes.DATE,
-      get() {
-        if (this.getDataValue("paidAt")) {
-          return moment(this.getDataValue("paidAt")).format("LL");
-        } else {
-          return null;
-        }
-      }
+  Order.init(
+    {
+      outTradeNo: DataTypes.STRING,
+      tradeNo: DataTypes.STRING,
+      userId: DataTypes.INTEGER,
+      subject: DataTypes.STRING,
+      totalAmount: DataTypes.DECIMAL,
+      paymentMethod: DataTypes.TINYINT,
+      status: DataTypes.TINYINT, //订单状态，0 为未支付，1 为已支付，2 为已取消
+      membershipMonths: DataTypes.INTEGER,
+      paidAt: {
+        type: DataTypes.DATE,
+        get() {
+          if (this.getDataValue('paidAt')) {
+            return moment(this.getDataValue('paidAt')).format('LL');
+          } else {
+            return null;
+          }
+        },
+      },
+      createdAt: {
+        type: DataTypes.DATE,
+        get() {
+          return moment(this.getDataValue('createdAt')).format('LL');
+        },
+      },
+      updatedAt: {
+        type: DataTypes.DATE,
+        get() {
+          return moment(this.getDataValue('updatedAt')).format('LL');
+        },
+      },
+      version: {
+        allowNull: false,
+        type: DataTypes.INTEGER,
+        defaultValue: 0,
+      },
     },
-    createdAt: {
-      type: DataTypes.DATE,
-      get() {
-        return moment(this.getDataValue("createdAt")).format("LL");
-      }
-    },
-    updatedAt: {
-      type: DataTypes.DATE,
-      get() {
-        return moment(this.getDataValue("updatedAt")).format("LL");
-      }
-    },
-    version: {
-      allowNull: false,
-      type: DataTypes.INTEGER,
-      defaultValue: 0
-    },
-  }, {
-    sequelize,
-    // version: true, 乐观锁
-    modelName: 'Order',
-  });
+    {
+      sequelize,
+      // version: true, 乐观锁
+      modelName: 'Order',
+    }
+  );
   return Order;
 };

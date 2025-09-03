@@ -1,15 +1,14 @@
-
 const pagination = (query) => {
-    let { currentPage, pageSize } = query
-    currentPage = Math.abs(Number(currentPage || 1))
-    pageSize = Math.abs(Number(pageSize || 10))
-    const offset = (currentPage - 1) * pageSize
-    return {
-        currentPage,
-        pageSize,
-        offset
-    }
-}
+  let { currentPage, pageSize } = query;
+  currentPage = Math.abs(Number(currentPage || 1));
+  pageSize = Math.abs(Number(pageSize || 10));
+  const offset = (currentPage - 1) * pageSize;
+  return {
+    currentPage,
+    pageSize,
+    offset,
+  };
+};
 
 /**
  * 带分页功能的查询和计数函数
@@ -18,24 +17,23 @@ const pagination = (query) => {
  * @returns {Object} 包含查询结果和分页信息的对象
  */
 const findListPagination = async (query, queryFn) => {
-    const { currentPage, pageSize, offset } = pagination(query)
+  const { currentPage, pageSize, offset } = pagination(query);
 
-    const paginationCondition = { limit: pageSize, offset, order: [['id', 'desc']] }
+  const paginationCondition = { limit: pageSize, offset, order: [['id', 'desc']] };
 
-    const { count, rows } = await queryFn(paginationCondition)
-    console.log(count, rows, 'paginationCondition');
+  const { count, rows } = await queryFn(paginationCondition);
+  console.log(count, rows, 'paginationCondition');
 
-    return {
-        data: rows, pagination: {
-            total: count,
-            pageSize,
-            currentPage
-        }
-    }
-
-
-}
+  return {
+    data: rows,
+    pagination: {
+      total: count,
+      pageSize,
+      currentPage,
+    },
+  };
+};
 module.exports = {
-    pagination,
-    findListPagination
-}
+  pagination,
+  findListPagination,
+};
