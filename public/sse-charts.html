@@ -47,7 +47,7 @@
         const token = 'xxxx';
 
         // 建立 SSE 连接
-        const evtSource = new EventSource(`http://localhost:9480/admin/charts/stream_order?token=${token}`);
+        const evtSource = new EventSource(`http://localhost:9480/admin/charts/order?token=${token}`);
         evtSource.onmessage = function (event) {
             const data = JSON.parse(event.data);
             option.xAxis.data = data.months;

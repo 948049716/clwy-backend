@@ -23,11 +23,11 @@ function initOrderStream(res, req) {
         clients.delete(res);
     });
 }
-/**
- * 广播订单统计数据
- * @returns {Promise<void>}
- */
-async function broadcastOrderCount() {
+
+/**查询订单数据 */
+
+const countOrder = async () => {
+    // 读取初始统计数据，并返回
     const [results] = await sequelize.query(
         "SELECT DATE_FORMAT(`createdAt`, '%Y-%m') AS `month`, COUNT(*) AS `value` FROM `Orders` GROUP BY `month` ORDER BY `month` ASC"
     );
@@ -41,6 +41,14 @@ async function broadcastOrderCount() {
         data.months.push(item.month);
         data.values.push(item.value);
     });
+    return data
+}
+/**
+ * 广播订单统计数据
+ * @returns {Promise<void>}
+ */
+async function broadcastOrderCount() {
+    const data = await countOrder()
     // 发送数据给所有客户端
     clients.forEach((client) => {
         client.write(`data: ${JSON.stringify(data)}\n\n`);
@@ -48,4 +56,6 @@ async function broadcastOrderCount() {
 
 }
 
-module.exports = { initOrderStream, broadcastOrderCount };
+
+
+module.exports = { initOrderStream, broadcastOrderCount, countOrder };
