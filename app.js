@@ -1,10 +1,13 @@
 require('dotenv').config();
+// 引入polyfills以支持旧版本Node.js
+require('./utils/polyfills');
 var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 const logger = require('morgan');
 const adminAuth = require('./middlewares/admin-auth');
 const userAuth = require('./middlewares/user-auth');
+
 // 启动邮件消费者
 const { mailConsumer } = require('./utils/rabbit-mq');
 const cors = require('cors');
