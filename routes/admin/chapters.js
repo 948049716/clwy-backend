@@ -5,6 +5,7 @@ const router = express.Router();
 const { chaptersFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
 const { NotFound } = require('http-errors');
+const { chaptersIndex } = require('../../utils/meilisearch');
 const getList = async (req) => {
   const { id } = req.params;
   const chapter = await Chapter.findByPk(id, getCondition());
@@ -86,6 +87,9 @@ router.post('/', async (req, res) => {
 
     const chapter = await Chapter.create(body);
     await Course.increment('chaptersCount', { where: { id: chapter.courseId } });
+    await chaptersIndex.addDocuments([{
+      id: chapter.id, title: chapter.title, content: chapter.content, updatedAt: chapter.updatedAt
+    }])
     //200状态么和201不同， 201表示请求成功并且创建新的资源 更专业
     success({ res, code: 201, message: '创建成功' });
   } catch (error) {
@@ -104,7 +108,7 @@ router.delete('/:id', async (req, res) => {
     //删除
     await chapter.destroy();
     await Course.decrement('chaptersCount', { where: { id: chapter.courseId } });
-
+    await chaptersIndex.deleteDocument(chapter.id)
     success({ res, message: '删除成功' });
   } catch (error) {
     failure({ res, error, message: '删除失败' });
@@ -116,6 +120,9 @@ router.put('/:id', async (req, res) => {
     const chapter = await getList(req);
     const body = chaptersFilterBody(req.body);
     await chapter.update(body);
+    await chaptersIndex.addDocuments([{
+      id: chapter.id, title: chapter.title, content: chapter.content, updatedAt: chapter.updatedAt
+    }])
     success({ res, message: '更新成功' });
   } catch (error) {
     failure({ res, error });
