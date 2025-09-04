@@ -1,0 +1,10 @@
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.13
+    environment:
+      - MEILI_ENV=production
+      - MEILI_MASTER_KEY=请改为你的密钥
+    ports:
+      - '7700:7700'
+    volumes:
+      - ./data/meili_data:/meili_data

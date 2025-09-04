@@ -5,7 +5,8 @@ const { courseFilterBody } = require('../../utils/filter-req');
 const { success, failure } = require('../../utils/responses');
 const { NotFound, Conflict } = require('http-errors');
 const { Course, Category, User, Chapter } = require('../../models');
-const { coursesIndex } = require('../../utils/meilisearch');
+
+
 function getCondition() {
   return {
     /**排除大写 分类id和用户id */
@@ -111,15 +112,7 @@ router.post('/', async (req, res) => {
 
     const body = courseFilterBody(req.body);
     const course = await Course.create(body);
-    // 添加 Meilisearch 索引
-    await coursesIndex.addDocuments([{
-      id: course.id,
-      name: course.name,
-      image: course.image || null,
-      content: course.content || null,
-      likesCount: course.likesCount || 0,
-      updatedAt: course.updatedAt
-    }]);
+
     //200状态么和201不同， 201表示请求成功并且创建新的资源 更专业
     success({ res, code: 201, message: '创建成功' });
 
@@ -138,8 +131,7 @@ router.delete('/:id', async (req, res) => {
     }
     //删除
     await course.destroy();
-    // 从 Meilisearch 索引中删除
-    await coursesIndex.deleteDocument(course.id);
+
     success({ res, message: '删除成功' });
   } catch (error) {
     failure({ res, error, message: '删除失败' });
@@ -151,19 +143,15 @@ router.put('/:id', async (req, res) => {
     const course = await getList(req);
     const body = courseFilterBody(req.body);
     await course.update(body);
-    // 更新 Meilisearch 索引
-    await coursesIndex.updateDocuments([{
-      id: course.id,
-      name: course.name,
-      image: course.image,
-      content: course.content,
-      likesCount: course.likesCount,
-      updatedAt: course.updatedAt
-    }]);
+
     success({ res, message: '更新成功' });
   } catch (error) {
     failure({ res, error });
   }
 });
+
+
+
+
 
 module.exports = router;

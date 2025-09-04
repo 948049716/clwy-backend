@@ -1,7 +1,20 @@
 'use strict';
 const { Model } = require('sequelize');
 const moment = require('moment');
+const { delKey } = require('../utils/redis');
+const { chaptersIndex } = require('../utils/meilisearch');
 moment.locale('zh-cn');
+
+
+/**
+ * 清除缓存
+ * @param chapter
+ * @returns {Promise<void>}
+ */
+async function clearCache(chapter) {
+  await delKey(`chapters:${chapter.courseId}`);
+  await delKey(`chapter:${chapter.id}`);
+}
 module.exports = (sequelize, DataTypes) => {
   class Chapter extends Model {
     /**
@@ -80,6 +93,58 @@ module.exports = (sequelize, DataTypes) => {
       },
     },
     {
+      hooks: {
+        // 在章节创建后
+        afterCreate: async (chapter) => {
+          await sequelize.models.Course.increment('chaptersCount', { where: { id: chapter.courseId } });
+          const course = await chapter.getCourse();
+          await chaptersIndex.addDocuments([
+            {
+              id: chapter.id,
+              title: chapter.title,
+              content: chapter.content || null,
+              updatedAt: chapter.updatedAt,
+              course: {
+                id: course.id,
+                name: course.name,
+                image: course.image || null,
+              }
+            },
+          ]);
+          if (process.env.NODE_ENV === 'production') {
+            await clearCache(chapter);
+          }
+
+        },
+        // 在章节更新后
+        afterUpdate: async (chapter) => {
+          const course = await chapter.getCourse();
+          await chaptersIndex.updateDocuments([
+            {
+              id: chapter.id,
+              title: chapter.title,
+              content: chapter.content,
+              updatedAt: chapter.updatedAt,
+              course: {
+                id: course.id,
+                name: course.name,
+                image: course.image,
+              }
+            },
+          ]);
+          if (process.env.NODE_ENV === 'production') {
+            await clearCache(chapter);
+          }
+        },
+        // 在章节删除后
+        afterDestroy: async (chapter) => {
+          await sequelize.models.Course.decrement('chaptersCount', { where: { id: chapter.courseId } });
+          await chaptersIndex.deleteDocument(chapter.id);
+          if (process.env.NODE_ENV === 'production') {
+            await clearCache(chapter);
+          }
+        },
+      },
       sequelize,
       modelName: 'Chapter',
     }

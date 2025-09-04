@@ -1,8 +1,25 @@
 'use strict';
 const { Model } = require('sequelize');
 const moment = require('moment');
+const { coursesIndex } = require('../utils/meilisearch');
 moment.locale('zh-cn');
+const { getKeysByPattern, delKey } = require('../utils/redis');
 
+/**
+ * 清除缓存
+ * @param course
+ * @returns {Promise<void>}
+ */
+async function clearCache(course = null) {
+  let keys = await getKeysByPattern('courses:*');
+  if (keys.length !== 0) {
+    await delKey(keys);
+  }
+
+  if (course) {
+    await delKey(`course:${course.id}`);
+  }
+}
 module.exports = (sequelize, DataTypes) => {
   class Course extends Model {
     /**
@@ -110,7 +127,50 @@ module.exports = (sequelize, DataTypes) => {
         },
       },
     },
+
     {
+
+      hooks: {
+        // 在课程创建后
+        afterCreate: async (course) => {
+          await coursesIndex.addDocuments([
+            {
+              id: course.id,
+              name: course.name,
+              image: course.image || null,
+              content: course.content || null,
+              likesCount: course.likesCount || 0,
+              updatedAt: course.updatedAt,
+            },
+          ]);
+          if (process.env.NODE_ENV === 'production') { //本地没安装redis,生产才用
+            await clearCache(course);
+          }
+        },
+        // 在课程更新后
+        afterUpdate: async (course) => {
+          await coursesIndex.updateDocuments([
+            {
+              id: course.id,
+              name: course.name,
+              image: course.image,
+              content: course.content,
+              likesCount: course.likesCount,
+              updatedAt: course.updatedAt,
+            },
+          ]);
+          if (process.env.NODE_ENV === 'production') {
+            await clearCache(course);
+          }
+        },
+        // 在课程删除后
+        afterDestroy: async (course) => {
+          await coursesIndex.deleteDocument(course.id);
+          if (process.env.NODE_ENV === 'production') {
+            await clearCache(course);
+          }
+        },
+      },
       sequelize,
       modelName: 'Course',
     }

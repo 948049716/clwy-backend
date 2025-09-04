@@ -1,8 +1,8 @@
 const { MeiliSearch } = require('meilisearch')
 
 const searchClient = new MeiliSearch({
-    host: 'http://127.0.0.1:7700',
-    apiKey: 'SzOx20JnbqK57CWkhaa-ZjwsDf_Rm2svd1mlmPPNDho',
+    host: process.env.MEILISEARCH_HOST,
+    apiKey: process.env.MEILISEARCH_API_KEY,
 });
 
 // 课程索引

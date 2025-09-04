@@ -52,5 +52,15 @@ const delKey = async (key) => {
   if (!client) await redisClient(); // 确保客户端已初始化
   await client.del(key);
 };
+/**
+ * 获取匹配模式的所有键名
+ * @param pattern
+ * @returns {Promise<*>}
+ */
+const getKeysByPattern = async (pattern) => {
+  if (!client) await redisClient();
+  return await client.keys(pattern);
+}
 
-module.exports = { redisClient, setKey, getKey, delKey };
+module.exports = { redisClient, setKey, getKey, delKey, getKeysByPattern };
+
